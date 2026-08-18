@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favour Shopping Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FAVOUR 🛍️</div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+               placeholder="Search for bags, shoes, clothes...">
+        <button id="searchBtn">Search 🔎</button>
+    </div>
+
+    <button id="cartBtn" class="cart-button">
+        🛒 Cart (<span id="cartCount">0</span>)
+    </button>
+</header>
+
+<nav>
+    <button class="category-btn active" data-category="all">All</button>
+    <button class="category-btn" data-category="bags">Bags</button>
+    <button class="category-btn" data-category="shoes">Shoes</button>
+    <button class="category-btn" data-category="clothes">Clothes</button>
+    <button class="category-btn" data-category="kitchen">Kitchenware</button>
+    <button class="category-btn" data-category="devices">Devices</button>
+</nav>
+
+<section class="hero">
+    <h1>Shop Everything You Love ❤️</h1>
+    <p>Fashion, electronics, kitchenware and more — all in one place.</p>
+    <button onclick="scrollToProducts()">Shop Now</button>
+</section>
+
+<section class="recommendation">
+    <h2>💡 Recommended For You</h2>
+    <p id="recommendationText">
+        Search for something you like and we'll recommend products for you.
+    </p>
+</section>
+
+<main>
+    <h2 class="section-title">Featured Products</h2>
+
+    <div id="productContainer" class="products"></div>
+</main>
+
+<!-- CART -->
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeCart()">×</span>
+
+        <h2>🛒 Your Shopping Cart</h2>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-total">
+            Total: ₦<span id="cartTotal">0</span>
+        </div>
+
+        <button class="checkout-btn" onclick="openCheckout()">
+            Proceed to Payment 💳
+        </button>
+    </div>
+</div>
+
+<!-- PAYMENT -->
+<div id="checkoutModal" class="modal">
+    <div class="modal-content checkout">
+        <span class="close" onclick="closeCheckout()">×</span>
+
+        <h2>💳 Payment</h2>
+
+        <p class="payment-total">
+            Amount to Pay: ₦<span id="paymentTotal">0</span>
+        </p>
+
+        <form id="paymentForm">
+
+            <label>Full Name</label>
+            <input type="text" required placeholder="Enter your name">
+
+            <label>Phone Number</label>
+            <input type="tel" required placeholder="08012345678">
+
+            <label>Delivery Address</label>
+            <textarea required placeholder="Enter your delivery address"></textarea>
+
+            <label>Payment Method</label>
+
+            <select required>
+                <option value="">Choose payment method</option>
+                <option>Debit Card</option>
+                <option>Bank Transfer</option>
+                <option>Cash on Delivery</option>
+            </select>
+
+            <button type="submit" class="pay-btn">
+                Pay Now 🔒
+            </button>
+
+        </form>
+
+        <p class="secure">🔒 Your payment information is secure.</p>
+    </div>
+</div>
+
+<footer>
+    <h3>FAVOUR SHOPPING STORE</h3>
+    <p>Quality products. Great prices. Happy customers.</p>
+    <p>© 2026 Favour Shopping Store</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
